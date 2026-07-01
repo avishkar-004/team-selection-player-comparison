@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Team Selection & Player Comparison</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">AQX Sports Analytics Data Bowl 2.0</p>
+          <h1>Team Selection & Player Comparison</h1>
+          <p class="lede">
+            A World Cup analytics tool that turns match-level player data into a best XI,
+            head-to-head comparisons, and role-fit recommendations.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button id="loadBundled" type="button">Load bundled FIFA CSV</button>
+          <label class="file-action">
+            <input id="csvInput" type="file" accept=".csv,text/csv">
+            Import CSV
+          </label>
+        </div>
+      </header>
+
+      <section class="toolbar" aria-label="Selection controls">
+        <label>
+          Team
+          <select id="teamSelect"></select>
+        </label>
+        <label>
+          Formation
+          <select id="formationSelect">
+            <option value="4-3-3">4-3-3</option>
+            <option value="4-4-2">4-4-2</option>
+            <option value="3-5-2">3-5-2</option>
+            <option value="4-2-3-1">4-2-3-1</option>
+          </select>
+        </label>
+        <label>
+          Compare player A
+          <select id="playerASelect"></select>
+        </label>
+        <label>
+          Compare player B
+          <select id="playerBSelect"></select>
+        </label>
+      </section>
+
+      <section class="statusbar">
+        <p id="statusText">Load the bundled FIFA CSV or import data/fifa_world_cup_2026_player_performance.csv.</p>
+      </section>
+
+      <section class="kpis" aria-label="Summary metrics">
+        <article>
+          <span>Best XI score</span>
+          <strong id="kpiXiScore">0.0</strong>
+          <small id="kpiXiNote">Selection score</small>
+        </article>
+        <article>
+          <span>Team depth</span>
+          <strong id="kpiDepth">0</strong>
+          <small>Players above 70 selection score</small>
+        </article>
+        <article>
+          <span>Top performer</span>
+          <strong id="kpiTopPlayer">-</strong>
+          <small id="kpiTopNote">Highest role-fit score</small>
+        </article>
+        <article>
+          <span>Avg tournament rating</span>
+          <strong id="kpiAvgRating">0.0</strong>
+          <small>Current team average</small>
+        </article>
+      </section>
+
+      <section class="workspace">
+        <article class="panel lineup-panel">
+          <div class="panel-head">
+            <div>
+              <h2>Recommended starting XI</h2>
+              <p id="lineupMeta">Best players by role for the selected team and formation.</p>
+            </div>
+          </div>
+          <div id="formationBars" class="position-bars"></div>
+          <div id="lineupGrid" class="lineup-grid"></div>
+        </article>
+
+        <aside class="panel compare-panel">
+          <div class="panel-head">
+            <div>
+              <h2>Player comparison</h2>
+              <p>Side-by-side view for selection and tactical fit.</p>
+            </div>
+          </div>
+          <div id="compareSummary" class="compare-summary"></div>
+          <div id="compareBars" class="compare-bars"></div>
+        </aside>
+      </section>
+
+      <section class="panel roster-panel">
+        <div class="panel-head">
+          <div>
+            <h2>Team roster board</h2>
+            <p>Players ranked by selection score inside the chosen national team.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Player</th>
+                <th>Position</th>
+                <th>Club</th>
+                <th>Matches</th>
+                <th>Goals</th>
+                <th>Assists</th>
+                <th>Rating</th>
+                <th>Selection score</th>
+                <th>Fit note</th>
+              </tr>
+            </thead>
+            <tbody id="rosterTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
